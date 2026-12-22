@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Manrope,
 img{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--on-gold);padding:10px 16px;border-radius:8px;font-weight:700;z-index:10}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--on-gold);padding:10px 16px;border-radius:8px;font-weight:700;z-index:30}
 .skip:focus{left:12px}
 .wrap{max-width:var(--col);margin:0 auto;padding-left:var(--gap);padding-right:var(--gap)}
 
@@ -142,3 +142,9 @@ figure.wide{margin:40px auto 0;max-width:880px}
 figure.wide img{width:100%;height:auto;border-radius:14px;border:1px solid var(--border);background:var(--card)}
 figure.wide figcaption{margin-top:10px;font-size:.93rem;line-height:1.45;color:var(--muted);text-align:center}
 figure.wide figcaption strong{display:block;color:var(--heading);font-size:1rem}
+
+/* Frozen top bar on wide, tall windows only (tablet, desktop, unfolded). Phones and short landscape windows scroll normally. */
+@media (min-width:700px) and (min-height:600px){
+  html{scroll-padding-top:104px}
+  .site-header{position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(0,0,0,.35),0 8px 20px rgba(0,0,0,.28)}
+}
