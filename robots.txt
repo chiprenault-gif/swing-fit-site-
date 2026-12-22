@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chiprenault-gif.github.io/swing-fit-site-/sitemap.xml
