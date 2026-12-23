@@ -46,6 +46,24 @@ b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.data
 if(!("IntersectionObserver" in window)){for(var i=0;i<els.length;i++)els[i].classList.add("in");return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 for(var j=0;j<els.length;j++)io.observe(els[j])})();
+(function(){var v=document.getElementById("hero-video"),t=document.getElementById("hero-toggle"),h=document.querySelector(".hero-film");if(!v||!t||!h)return;
+var HOLD_AT=8.2,HOLD_MS=5000,FADE_MS=1000,timer=0,userPaused=false,seen=true,
+calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function playing(){return !v.paused||timer!==0}
+function label(){var p=playing();h.classList.toggle("is-playing",p);t.setAttribute("aria-label",p?"Pause the background video":"Play the background video")}
+function clear(){if(timer){clearTimeout(timer);timer=0}}
+function holdThenRestart(){clear();timer=setTimeout(function(){v.classList.add("out");timer=setTimeout(function(){timer=0;start(true)},FADE_MS)},HOLD_MS);label()}
+function start(fromTop){clear();if(fromTop){v.currentTime=0}
+var p=v.play();if(p&&p.catch)p.catch(function(){});v.classList.remove("out");label()}
+function stop(){clear();v.pause();label()}
+function resume(){if(userPaused||calm||!seen||document.hidden)return;if(v.currentTime>=HOLD_AT){v.pause();v.classList.remove("out");holdThenRestart()}else{start(false)}}
+v.addEventListener("timeupdate",function(){if(!v.paused&&v.currentTime>=HOLD_AT&&!timer){v.pause();holdThenRestart()}});
+v.addEventListener("play",label);v.addEventListener("pause",label);
+t.hidden=false;h.classList.add("js-video");label();
+if(!calm){v.classList.add("out");v.currentTime=0;setTimeout(function(){start(true)},60)}
+t.addEventListener("click",function(){if(playing()){userPaused=true;stop()}else{userPaused=false;calm=false;if(v.currentTime>=HOLD_AT&&v.paused){start(true)}else{resume()}}});
+document.addEventListener("visibilitychange",function(){if(document.hidden){stop()}else{resume()}});
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen){resume()}else{stop()}},{threshold:.25}).observe(h)}})();
 </script>
 </body>
 </html>
