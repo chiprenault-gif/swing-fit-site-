@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
-<script>try{var t=localStorage.getItem("swingfit-site-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("swingfit-site-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +48,7 @@
 <p class="lede">A look at Swing Fit.</p>
 <div class="shots">
 <figure><img src="assets/screens/progress.webp" alt="Screenshot of Swing Fit, Progress: Your week and your totals at a glance." width="786" height="1560"><figcaption><strong>Progress</strong>Your week and your totals at a glance.</figcaption></figure>
-<figure><img src="assets/screens/workout.webp" alt="Screenshot of Swing Fit, Guided workout: Video, set targets and voice control." width="786" height="1560"><figcaption><strong>Guided workout</strong>Video, set targets and voice control.</figcaption></figure>
+<figure><img src="assets/screens/workout.webp" alt="Screenshot of Swing Fit, Guided workout: Video, set targets and voice control." width="880" height="1724"><figcaption><strong>Guided workout</strong>Video, set targets and voice control.</figcaption></figure>
 <figure><img src="assets/screens/coach.webp" alt="Screenshot of Swing Fit, The Coach: Ask about your plan and exercises." width="786" height="1560"><figcaption><strong>The Coach</strong>Ask about your plan and exercises.</figcaption></figure>
 <figure><img src="assets/screens/library.webp" alt="Screenshot of Swing Fit, Exercise library: Search the exercises, each with video." width="786" height="1560"><figcaption><strong>Exercise library</strong>Search the exercises, each with video.</figcaption></figure>
 </div>
@@ -89,6 +89,10 @@ function cur(){return r.dataset.theme==="light"?"light":"dark"}
 function label(){b.textContent=cur()==="dark"?"Switch to light mode":"Switch to dark mode"}
 b.hidden=false;label();
 b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("swingfit-site-theme",n)}catch(e){}label()})})();
+(function(){var els=document.querySelectorAll(".reveal");if(!els.length)return;
+if(!("IntersectionObserver" in window)){for(var i=0;i<els.length;i++)els[i].classList.add("in");return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+for(var j=0;j<els.length;j++)io.observe(els[j])})();
 </script>
 </body>
 </html>
