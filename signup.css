@@ -1,0 +1,109 @@
+/* Swing Fit launch sign-up: entry points and the shared registration panel (signup.js).
+   Uses the site's own colour variables. Everything here is inert while signup-config.js has enabled:false. */
+
+/* Entry points and the Coming soon fallback are swapped by the "signup-live" class that signup.js sets only when the sign-up is configured. */
+html:not(.signup-live) [data-signup-live],html.signup-live [data-signup-fallback]{display:none}
+.signup-cta{display:block}
+.signup-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.hero-copy p.signup-sub{margin:.75em 0 0;font-size:.98rem;color:var(--on-dark-2)}
+.signup-more{display:inline-flex;align-items:center;min-height:44px;color:var(--on-dark);font-weight:700;text-underline-offset:3px}
+button.btn{font:inherit;font-weight:700;border:0;cursor:pointer}
+button.btn.btn-notify{min-height:52px;padding:0 26px;font-size:1.05rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+html.signup-live section.dark .btn.gold[href]{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 2px var(--on-dark)}
+html.signup-live section.dark .btn.gold[href]:hover{background:var(--track)}
+
+/* Panel */
+html.signup-open{overflow:hidden;padding-right:var(--signup-sb,0)}
+.signup{
+  --sf-edge:#9DB5A8;--sf-focus:var(--gold);--sf-error:#FFB8AB;
+  position:fixed;inset:0;margin:auto;padding:0;
+  width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+  border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--text);
+  overflow:hidden;overscroll-behavior:contain;box-shadow:0 24px 60px rgba(0,0,0,.45)
+}
+:root[data-theme="light"] .signup{--sf-edge:#5F7569;--sf-focus:#063E32;--sf-error:#A12A1C}
+.signup[open]{display:flex;flex-direction:column}
+.signup::backdrop{background:rgba(3,35,30,.72)}
+.signup :focus-visible{outline:3px solid var(--sf-focus);outline-offset:3px}
+.signup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 6px 22px}
+.signup-head h2{margin:6px 0 0;font-size:1.4rem;line-height:1.25;color:var(--heading)}
+.signup-head h2:focus{outline:none}
+.signup-close{flex:none;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--sf-edge);border-radius:50%;background:transparent;color:var(--text);cursor:pointer}
+.signup-close:hover{background:var(--sage)}
+.signup-scroll{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.signup-lede{margin:0 0 1.1em;color:var(--muted);font-size:1.02rem;line-height:1.55}
+.signup-label{display:block;margin:0 0 6px;font-weight:700;color:var(--heading)}
+.signup input[type=email]{display:block;width:100%;min-height:50px;padding:0 14px;border:2px solid var(--sf-edge);border-radius:12px;background:var(--bg);color:var(--text);font:400 16px/1.4 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.signup input[type=email][aria-invalid=true]{border-color:var(--sf-error)}
+.signup-msg{margin:8px 0 0;color:var(--sf-error);font-weight:600;font-size:.95rem}
+.signup-msg:not(:empty){padding-left:26px;position:relative}
+.signup-msg:not(:empty)::before{content:"!";position:absolute;left:0;top:.1em;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;font-size:.75rem;line-height:14px;text-align:center;font-weight:700}
+.signup-beta{margin:16px 0 0}
+.signup-embed{margin:16px 0 0;min-height:120px}
+.signup-embed .signup-help:empty{display:none}
+.signup-check{display:flex;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer;line-height:1.45}
+.signup-check input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:2px 0 0;border:2px solid var(--sf-edge);border-radius:7px;background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.signup-check input:checked{background:var(--accent);border-color:var(--accent)}
+.signup-check input:checked::after{content:"";width:12px;height:7px;border-left:3px solid var(--on-accent);border-bottom:3px solid var(--on-accent);transform:rotate(-45deg) translate(1px,-1px)}
+.signup-help{margin:2px 0 0 38px;color:var(--muted);font-size:.93rem}
+.signup-submit{width:100%;justify-content:center;margin-top:18px;min-height:52px;font-size:1.05rem}
+.signup-submit[aria-disabled=true]{cursor:progress}
+.signup-fine{margin:14px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.signup-fine a{color:var(--link)}
+.signup-done{padding-top:6px}
+.signup-done-msg{margin:0 0 20px;font-size:1.08rem;line-height:1.55;color:var(--text)}
+.signup-done-msg:focus{outline:none}
+.signup-done .btn{width:100%;justify-content:center}
+
+/* MailerLite embedded form restyled to match the panel (D-017). Only inside .signup-embed. Our heading and lede already say what the form says, so the provider's logo, title and text are hidden visually only when our panel provides them. */
+#signup-embed#signup-embed .ml-form-embedContainer,#signup-embed#signup-embed .ml-form-embedContainer .ml-form-align-center,#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedWrapper,#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedBody,#signup-embed#signup-embed .ml-form-embedContainer .ml-form-successBody{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%!important;max-width:none!important;border-radius:0!important;text-align:left!important;font-family:inherit!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedHeader,#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedContent{display:none!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-fieldRow{margin:0!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-field-email::before{content:"Email address";display:block;margin:0 0 6px;font-weight:700;color:var(--heading)}
+#signup-embed#signup-embed .ml-form-embedContainer input.form-control{display:block;width:100%!important;min-height:50px;height:auto!important;padding:0 14px!important;border:2px solid var(--sf-edge)!important;border-radius:12px!important;background:var(--bg)!important;color:var(--text)!important;font:400 16px/1.4 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;box-shadow:none!important}
+#signup-embed#signup-embed .ml-form-embedContainer input.form-control::placeholder{color:var(--muted);opacity:.7}
+#signup-embed#signup-embed .ml-form-embedContainer input.form-control:focus{outline:3px solid var(--sf-focus);outline-offset:2px;border-color:var(--sf-edge)!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-error input.form-control,#signup-embed#signup-embed .ml-form-embedContainer input[aria-invalid=true]{border-color:var(--sf-error)!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRow{margin:16px 0 0!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox{margin:0!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox label{display:flex!important;align-items:flex-start;gap:12px;min-height:44px;margin:0!important;padding:0!important;cursor:pointer;line-height:1.45;color:var(--text)!important;font-weight:400!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox label::before,#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox label::after{display:none!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox input[type=checkbox]{appearance:none;-webkit-appearance:none;position:static!important;opacity:1!important;flex:none;width:26px!important;height:26px!important;margin:2px 0 0!important;border:2px solid var(--sf-edge)!important;border-radius:7px!important;background:var(--bg)!important;cursor:pointer;display:grid;place-items:center}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox input[type=checkbox]:checked{background:var(--accent)!important;border-color:var(--accent)!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox input[type=checkbox]:checked::after{content:"";display:block!important;width:12px;height:7px;border-left:3px solid var(--on-accent);border-bottom:3px solid var(--on-accent);transform:rotate(-45deg) translate(1px,-1px)}
+#signup-embed#signup-embed .ml-form-embedContainer .label-description{color:var(--text)!important;font-size:1rem!important;line-height:1.45!important;padding:0!important}
+#signup-embed#signup-embed .ml-form-embedContainer .label-description::before{display:none!important}
+#signup-embed#signup-embed .ml-form-embedContainer .label-description::after{content:"Beta places are limited.";display:block!important;position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;margin:2px 0 0!important;padding:0!important;border:0!important;background:none!important;transform:none!important;color:var(--muted)!important;font-size:.93rem!important;line-height:1.45!important;opacity:1!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedSubmit{margin:18px 0 0!important;float:none!important;width:100%!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedSubmit button.primary{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:52px;padding:0 22px!important;border:0!important;border-radius:12px!important;background:var(--gold)!important;color:var(--on-gold)!important;font:700 1.05rem/1 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;cursor:pointer}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedSubmit button.primary:hover{background:#e9ac2c!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedSubmit button.primary::before{content:""}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedSubmit button.loading{width:100%!important;min-height:52px;border:0!important;border-radius:12px!important;background:var(--gold)!important}
+#signup-embed#signup-embed .ml-form-embedContainer label.ml-error,#signup-embed#signup-embed .ml-form-embedContainer .ml-error label,#signup-embed#signup-embed .ml-form-embedContainer .ml-validate-required .error,#signup-embed#signup-embed .ml-form-embedContainer .ml-form-embedBody .ml-error{color:var(--sf-error)!important;font-weight:600;font-size:.95rem}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-successBody{display:block}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-successContent h4{margin:0 0 .5em!important;color:var(--heading)!important;font:700 1.25rem/1.3 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-successContent p{font-family:inherit!important;margin:0!important;color:var(--text)!important;font-size:1.08rem!important;line-height:1.55!important}
+
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRow{float:none!important;height:auto!important;width:100%!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox{float:none!important;height:auto!important;width:100%!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox label{height:auto!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox .label-description{height:auto!important;font-weight:400!important;font-family:inherit!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox input[type=checkbox]::before{display:none!important}
+#signup-embed#signup-embed .ml-form-embedContainer .ml-form-interestGroupsRowCheckbox input[type=checkbox]:not(:checked)::after{display:none!important}
+
+/* Phones: compact bottom sheet */
+@media (max-width:599px){
+  .signup{inset:auto 0 0 0;margin:0;width:100%;max-width:none;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);border-radius:20px 20px 0 0;border-bottom:0}
+}
+/* Open on-screen keyboard (signup.js sets --kb and --vvh from the visual viewport) */
+.signup.kb{inset:auto 0 var(--kb,0) 0;margin:0 auto;max-height:calc(var(--vvh,100vh) - 12px)}
+@media (max-width:599px){.signup.kb{margin:0}}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes sf-pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes sf-sheet{from{opacity:.6;transform:translateY(48px)}to{opacity:1;transform:none}}
+  .signup[open]{animation:sf-pop .18s ease-out}
+  @media (max-width:599px){.signup[open]{animation:sf-sheet .22s ease-out}}
+}
+@media print{.signup,[data-signup-live]{display:none!important}}

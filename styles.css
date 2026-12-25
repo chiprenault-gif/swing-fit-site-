@@ -6,13 +6,13 @@
   color-scheme:dark;
   --forest:#063E32;--gold:#F4B942;--on-gold:#063E32;--on-dark:#fff;--on-dark-2:#D3DED6;--track:#2F5F50;
   --bg:#0D241F;--card:#19352D;--sage:#1F4036;--text:#F5F7F5;--muted:#D4E2DA;--border:#2F5446;
-  --heading:#fff;--link:#A8D978;--accent:#A8D978;--on-accent:#0D241F;--accent-hover:#BDE792;
+  --heading:#fff;--prem-bg:#23503F;--prem-line:rgba(244,185,66,.45);--prem-mark:#F4B942;--free-mark:#A9C3B3;--link:#A8D978;--accent:#A8D978;--on-accent:#0D241F;--accent-hover:#BDE792;
   --radius:16px;--col:1120px;--gap:clamp(20px,4vw,40px)
 }
 :root[data-theme="light"]{
   color-scheme:light;
   --bg:#F5F7F5;--card:#fff;--sage:#E6EEE9;--text:#0D241F;--muted:#4A5F55;--border:#D2DDD6;
-  --heading:#063E32;--link:#0B5A46;--accent:#063E32;--on-accent:#fff;--accent-hover:#0B5A46
+  --heading:#063E32;--prem-bg:#E4EFE7;--prem-line:rgba(183,121,31,.55);--prem-mark:#8F5B0A;--free-mark:#4F6B5C;--link:#0B5A46;--accent:#063E32;--on-accent:#fff;--accent-hover:#0B5A46
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -169,12 +169,40 @@ figure.wide figcaption strong{display:block;color:var(--heading);font-size:1rem}
   .row.wide-row.reverse{grid-template-columns:1.25fr 1fr}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.matrix{margin-top:24px}
-.matrix table{min-width:640px}
-.matrix th[scope="row"]{background:transparent;color:var(--text);font-weight:600}
-.matrix thead th{text-align:center;vertical-align:bottom}
-.matrix thead th:first-child{text-align:left}
-.matrix td{text-align:center;position:relative}
+.plans-wrap{margin-top:20px}
+.plans{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;line-height:1.35}
+.plans .c-feat{width:44%}.plans .c-free,.plans .c-prem{width:28%}
+.plans th,.plans td{border:0;border-bottom:1px solid var(--border);padding:.4rem .75rem;vertical-align:middle}
+.plans tbody tr:last-child th,.plans tbody tr:last-child td{border-bottom:0}
+.plans thead th{text-align:center;background:var(--sage);color:var(--heading);font-size:1.02rem;padding-top:.6rem;padding-bottom:.6rem}
+.plans thead th:first-child{text-align:left}
+.plans th[scope="row"]{text-align:left;font-weight:600;color:var(--text);background:transparent}
+.plans td{text-align:center;color:var(--text)}
+.plans .mark{vertical-align:middle}
+.plans .mark.yes{border-color:var(--free-mark)}
+.plans td.prem .mark.yes{border-color:var(--prem-mark)}
+.plans .prem{background:var(--prem-bg);border-left:2px solid var(--prem-line);border-right:2px solid var(--prem-line)}
+.plans thead th.prem{color:var(--prem-mark);border-top:3px solid var(--gold);border-bottom:1px solid var(--prem-line)}
+.plans tbody tr:last-child td.prem{border-bottom:2px solid var(--prem-line)}
+details .ticks{margin:0;padding:0 18px 16px}
+details .ticks li{margin-bottom:.35em}
+.lead-card.keep h2{font-size:clamp(1.3rem,2.6vw,1.7rem);margin-bottom:.4em}
+.lead-card.keep p{margin-bottom:.6em}
+@media (max-width:560px){
+.plans-wrap{margin-top:14px}
+.plans,.plans tbody,.plans tr{display:block}
+.plans{border-radius:var(--radius)}
+.plans colgroup{display:none}
+.plans thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.plans tbody tr{padding:12px 14px;border-bottom:1px solid var(--border)}
+.plans tbody tr:last-child{border-bottom:0}
+.plans th[scope="row"]{display:block;padding:0 0 6px;border:0}
+.plans td{display:flex;align-items:center;gap:8px;text-align:left;padding:3px 0;border:0}
+.plans td::before{content:attr(data-label) ":";font-weight:700;color:var(--heading);min-width:5.2em}
+.plans td.prem{background:var(--prem-bg);border:0;border-left:3px solid var(--gold);padding:5px 10px;margin-top:3px;border-radius:6px}
+.plans td.prem::before{color:var(--prem-mark)}
+.plans tbody tr:last-child td.prem{border-bottom:0}
+}
 .mark{display:inline-block;width:20px;height:12px;vertical-align:middle}
 .mark.yes{border-left:3px solid var(--link);border-bottom:3px solid var(--link);transform:rotate(-45deg) translate(2px,-3px)}
 .mark.no{width:14px;height:0;border-top:3px solid var(--muted)}

@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="signup.css">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("swingfit-site-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -29,7 +30,12 @@
 <div class="hero-copy">
 <h1><span class="sr-only">Swing Fit: </span><span>Move better.</span><span>Swing stronger.</span><span class="gold">Play longer.</span></h1>
 <p>Build strength, mobility and power with golf-specific training tailored to your body, goals and fitness level.</p>
-<span class="soon soon-solid" role="note"><small>Coming soon</small> to the App Store</span>
+<span class="soon soon-solid" role="note" data-signup-fallback><small>Coming soon</small> to the App Store</span>
+<noscript><p class="signup-sub">Questions? <a class="signup-more" href="support.html">Contact Swing Fit support</a>.</p></noscript>
+<div class="signup-cta" data-signup-live>
+<div class="signup-row"><button type="button" class="btn gold btn-notify" data-signup-open>Notify me at launch</button></div>
+<p class="signup-sub">Coming soon to iPhone and iPad</p>
+</div>
 </div>
 </div>
 <button type="button" id="hero-toggle" class="video-toggle" hidden aria-label="Pause the background video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
@@ -51,8 +57,8 @@
 <div class="shots">
 <figure><img src="assets/screens/progress.webp" alt="Screenshot of Swing Fit, Progress: Your week and your totals at a glance." width="786" height="1560"><figcaption><strong>Progress</strong>Your week and your totals at a glance.</figcaption></figure>
 <figure><img src="assets/screens/workout.webp" alt="Screenshot of Swing Fit, Guided workout: Video, set targets and voice control." width="880" height="1724"><figcaption><strong>Guided workout</strong>Video, set targets and voice control.</figcaption></figure>
-<figure><img src="assets/screens/coach.webp" alt="Screenshot of Swing Fit, The Coach: Ask about your plan and exercises." width="786" height="1560"><figcaption><strong>The Coach</strong>Ask about your plan and exercises.</figcaption></figure>
-<figure><img src="assets/screens/library.webp" alt="Screenshot of Swing Fit, Exercise library: Search the exercises, each with video." width="786" height="1560"><figcaption><strong>Exercise library</strong>Search the exercises, each with video.</figcaption></figure>
+<figure><img src="assets/screens/coach.webp" alt="Screenshot of Swing Fit, The Coach: Ask about golf fitness, exercises and equipment." width="786" height="1560"><figcaption><strong>The Coach</strong>Ask about golf fitness, exercises and equipment.</figcaption></figure>
+<figure><img src="assets/screens/library.webp" alt="Screenshot of Swing Fit, Exercise library: exercises that need membership show a lock, and a starter exercise shows a play button." width="786" height="1560"><figcaption><strong>Exercise library</strong>Search the whole library. 17 starter exercises include video for free, and membership adds the rest.</figcaption></figure>
 </div>
 <figure class="wide"><img src="assets/screens/plan-wide.webp" alt="Screenshot of Swing Fit, Plan: On a wider screen or in landscape, the layout opens out into two columns." width="1760" height="1338"><figcaption><strong>Plan</strong>On a wider screen or in landscape, the layout opens out into two columns.</figcaption></figure>
 </div></section>
@@ -69,8 +75,8 @@
 
 <section class="dark"><div class="wrap">
 <h2>Free to try</h2>
-<p class="lede" style="color:var(--on-dark-2)">Use everything free for 10 days from your first guided workout. Your history, exercise library, Coach and self-tests stay free afterwards. See <a href="membership.html">Membership</a> for the options.</p>
-<p><a class="btn gold" href="membership.html">See the membership options</a></p>
+<p class="lede" style="color:var(--on-dark-2)">At launch you can try all features free for 10 days from your first guided workout. After that, keep the free essentials or continue your personalised training with membership or lifetime access. See <a href="membership.html">Membership</a> for the options.</p>
+<p class="btn-row"><button type="button" class="btn gold" data-signup-open data-signup-live>Notify me at launch</button><a class="btn gold" href="membership.html">See the membership options</a></p>
 </div></section>
 
 <section><div class="wrap">
@@ -81,10 +87,33 @@
 <a href="index.html" aria-label="Swing Fit home"><img src="assets/logo.png" alt="Swing Fit" width="150" height="23"></a>
 <div>
 <nav aria-label="Footer"><ul><li><a href="features.html">Features</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="membership.html">Membership</a></li><li><a href="faq.html">FAQ</a></li><li><a href="before-you-start.html">Before you start</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="about.html">About</a></li></ul></nav>
-<small>Swing Fit is published by Dale Austin Reynolds, Perth, Western Australia. Swing Fit gives general fitness guidance, not medical advice.</small>
+<small>Swing Fit is published by ADIA Consultants Pty Ltd, Perth, Western Australia. Swing Fit gives general fitness guidance, not medical advice.</small>
 <p class="theme-toggle"><button type="button" id="theme-toggle" hidden></button></p>
 </div>
 </div></footer>
+<dialog id="signup" class="signup" aria-labelledby="signup-title" aria-describedby="signup-body">
+<div class="signup-head"><h2 id="signup-title" tabindex="-1">Be first to know when Swing Fit launches</h2><button type="button" class="signup-close" id="signup-close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="signup-scroll">
+<div id="signup-form-view">
+<p id="signup-body" class="signup-lede">Get a launch email and one reminder when Swing Fit is available for iPhone and iPad.</p>
+<form id="signup-form" novalidate>
+<label class="signup-label" for="signup-email">Email address</label>
+<input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254" required aria-describedby="signup-msg">
+<p id="signup-msg" class="signup-msg" role="alert"></p>
+<div id="signup-beta-wrap" class="signup-beta"><label class="signup-check"><input type="checkbox" id="signup-beta" aria-describedby="signup-beta-help"><span>I’d also like an invitation to test Swing Fit before launch.</span></label><p id="signup-beta-help" class="signup-help">Beta places are limited.</p></div>
+<button type="submit" id="signup-submit" class="btn gold signup-submit">Notify me at launch</button>
+</form>
+<div id="signup-embed" class="signup-embed" hidden><p id="signup-embed-status" class="signup-help" role="status"></p><p id="signup-embed-msg" class="signup-msg" role="alert"></p></div>
+<p class="signup-fine">Swing Fit uses MailerLite to manage these emails. Unsubscribe at any time. Read our <a href="privacy.html#this-website" target="_blank" rel="noopener">privacy policy<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+</div>
+<div id="signup-done" class="signup-done" hidden>
+<p id="signup-done-msg" class="signup-done-msg" role="status" tabindex="-1">Check your inbox for a confirmation email. If you’ve already confirmed, you’re all set.</p>
+<button type="button" class="btn gold" data-signup-close>Close</button>
+</div>
+</div>
+</dialog>
+<script src="signup-config.js"></script>
+<script src="signup.js"></script>
 <script>
 (function(){var b=document.getElementById("theme-toggle"),r=document.documentElement;if(!b)return;
 function cur(){return r.dataset.theme==="light"?"light":"dark"}
@@ -97,19 +126,31 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 for(var j=0;j<els.length;j++)io.observe(els[j])})();
 (function(){var v=document.getElementById("hero-video"),t=document.getElementById("hero-toggle"),h=document.querySelector(".hero-film");if(!v||!t||!h)return;
 var HOLD_AT=8.2,HOLD_MS=5000,FADE_MS=1000,timer=0,userPaused=false,seen=true,
-calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,
+suspended=false,saved=null,booting=false,phase="",phaseEnd=0;
 function playing(){return !v.paused||timer!==0}
-function label(){var p=playing();h.classList.toggle("is-playing",p);t.setAttribute("aria-label",p?"Pause the background video":"Play the background video")}
+function label(){if(suspended)return;var p=playing();h.classList.toggle("is-playing",p);t.setAttribute("aria-label",p?"Pause the background video":"Play the background video")}
 function clear(){if(timer){clearTimeout(timer);timer=0}}
-function holdThenRestart(){clear();timer=setTimeout(function(){v.classList.add("out");timer=setTimeout(function(){timer=0;start(true)},FADE_MS)},HOLD_MS);label()}
-function start(fromTop){clear();if(fromTop){v.currentTime=0}
+function holdThenRestart(ms){var n=ms==null?HOLD_MS:ms;clear();phase="hold";phaseEnd=Date.now()+n;timer=setTimeout(function(){phase="fade";v.classList.add("out");timer=setTimeout(function(){timer=0;phase="";start(true)},FADE_MS)},n);label()}
+function start(fromTop){clear();phase="";if(fromTop){v.currentTime=0}
 var p=v.play();if(p&&p.catch)p.catch(function(){});v.classList.remove("out");label()}
-function stop(){clear();v.pause();label()}
-function resume(){if(userPaused||calm||!seen||document.hidden)return;if(v.currentTime>=HOLD_AT){v.pause();v.classList.remove("out");holdThenRestart()}else{start(false)}}
+function stop(){clear();phase="";v.pause();label()}
+function resume(){if(suspended||userPaused||calm||!seen||document.hidden)return;if(v.currentTime>=HOLD_AT){v.pause();v.classList.remove("out");holdThenRestart()}else{start(false)}}
+/* Sign-up panel: pause everything while it is open, then put the video back exactly as it was (never overriding a user pause). */
+function suspend(){if(suspended)return;
+saved={active:!userPaused&&!calm&&(playing()||booting),phase:phase,left:phase==="hold"?Math.max(0,phaseEnd-Date.now()):0,boot:booting};
+suspended=true;clear();phase="";if(!v.paused)v.pause()}
+function release(){if(!suspended)return;suspended=false;var s=saved;saved=null;label();
+if(!s||!s.active||userPaused||calm||!seen||document.hidden)return;
+if(s.boot){start(true)}
+else if(s.phase==="hold"){v.pause();v.classList.remove("out");holdThenRestart(s.left)}
+else if(s.phase==="fade"){start(true)}
+else{resume()}}
+window.SwingFitHero={suspend:suspend,release:release};
 v.addEventListener("timeupdate",function(){if(!v.paused&&v.currentTime>=HOLD_AT&&!timer){v.pause();holdThenRestart()}});
 v.addEventListener("play",label);v.addEventListener("pause",label);
 t.hidden=false;h.classList.add("js-video");label();
-if(!calm){v.classList.add("out");v.currentTime=0;setTimeout(function(){start(true)},60)}
+if(!calm){booting=true;v.classList.add("out");v.currentTime=0;setTimeout(function(){booting=false;if(!suspended)start(true)},60)}
 t.addEventListener("click",function(){if(playing()){userPaused=true;stop()}else{userPaused=false;calm=false;if(v.currentTime>=HOLD_AT&&v.paused){start(true)}else{resume()}}});
 document.addEventListener("visibilitychange",function(){if(document.hidden){stop()}else{resume()}});
 if("IntersectionObserver" in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen){resume()}else{stop()}},{threshold:.25}).observe(h)}})();
