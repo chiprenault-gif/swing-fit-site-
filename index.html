@@ -33,7 +33,7 @@
 <span class="soon soon-solid" role="note" data-signup-fallback><small>Coming soon</small> to the App Store</span>
 <noscript><p class="signup-sub">Questions? <a class="signup-more" href="support.html">Contact Swing Fit support</a>.</p></noscript>
 <div class="signup-cta" data-signup-live>
-<div class="signup-row"><button type="button" class="btn gold btn-notify" data-signup-open>Notify me at launch</button></div>
+<div class="signup-row"><button type="button" class="btn gold btn-notify" data-signup-open data-signup-placement="hero">Notify me at launch</button></div>
 <p class="signup-sub">Coming soon to iPhone and iPad</p>
 </div>
 </div>
@@ -47,7 +47,7 @@
 <div class="grid three" style="margin-top:28px">
 <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></div><h3>Guided, hands-free workouts</h3><p>Step-by-step sessions with video demonstrations and coaching cues. Say &quot;pause&quot;, &quot;next&quot; or &quot;12 kilos 10 reps&quot; and keep your hands on the bar.</p></div>
 <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div><h3>See how you are moving</h3><p>Repeat the self-tests as you improve and watch your results, personal bests and achievements build up over time.</p></div>
-<div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>No account, no ads and no tracking. Your training stays on your device, with an optional copy in your own iCloud.</p></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>No account required. No ads. No tracking in the app. Your training stays on your device, with an optional copy in your own iCloud.</p></div>
 </div>
 </div></section>
 
@@ -76,7 +76,7 @@
 <section class="dark"><div class="wrap">
 <h2>Free to try</h2>
 <p class="lede" style="color:var(--on-dark-2)">At launch you can try all features free for 10 days from your first guided workout. After that, keep the free essentials or continue your personalised training with membership or lifetime access. See <a href="membership.html">Membership</a> for the options.</p>
-<p class="btn-row"><button type="button" class="btn gold" data-signup-open data-signup-live>Notify me at launch</button><a class="btn gold" href="membership.html">See the membership options</a></p>
+<p class="btn-row"><button type="button" class="btn gold" data-signup-open data-signup-placement="lower" data-signup-live>Notify me at launch</button><a class="btn gold" href="membership.html">See the membership options</a></p>
 </div></section>
 
 <section><div class="wrap">
@@ -154,6 +154,14 @@ if(!calm){booting=true;v.classList.add("out");v.currentTime=0;setTimeout(functio
 t.addEventListener("click",function(){if(playing()){userPaused=true;stop()}else{userPaused=false;calm=false;if(v.currentTime>=HOLD_AT&&v.paused){start(true)}else{resume()}}});
 document.addEventListener("visibilitychange",function(){if(document.hidden){stop()}else{resume()}});
 if("IntersectionObserver" in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen){resume()}else{stop()}},{threshold:.25}).observe(h)}})();
+</script>
+<script>
+/* Campaign measurement switch (aggregate counts only). OFF: analytics-config.js and analytics.js are never requested
+   and nothing is counted, sent or stored. Change false to true ONLY after owner approval and the updated privacy policy
+   is published. Rollback: change it back to false. Independent of the sign-up switch in signup-config.js. */
+(function(){/*SF-MEASURE-SWITCH*/var ON=true;
+if(!ON)return;
+["analytics-config.js","analytics.js"].forEach(function(src){var s=document.createElement("script");s.src=src;s.async=false;document.body.appendChild(s)})})();
 </script>
 </body>
 </html>

@@ -50,6 +50,11 @@ root.classList.add("signup-live");
 
 function hero(fn){var h=window.SwingFitHero;if(h){try{fn(h)}catch(e){}}}
 
+/* Tell the optional campaign measurement (analytics.js) what happened: only a real closed-to-open change with the
+   button's placement, or a failed form load with a broad reason. A page event only: nothing is sent from here, and
+   nothing happens if measurement is off. Errors in a listener cannot affect the sign-up. */
+function announce(d){try{document.dispatchEvent(new CustomEvent("swingfit:signup",{detail:d}))}catch(e){}}
+
 function open(from){
   if(dlg.open)return;
   opener=from||document.activeElement;
@@ -63,6 +68,7 @@ function open(from){
   watchViewport();
   var coarse=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
   (coarse||embed?title:email).focus({preventScroll:true});
+  if(dlg.open)announce({type:"open",placement:(from&&from.getAttribute&&from.getAttribute("data-signup-placement"))||""});
 }
 
 function showForm(){formView.hidden=false;doneView.hidden=true;clearMsg();setBusy(false)}
@@ -84,7 +90,9 @@ function loadProvider(){
 
 /* Embedded mode: nothing from the provider loads until the panel is opened. The provider's own script then draws its
    form into .ml-embedded. We cannot see inside it, so there is no "done" view of our own. */
-function embedFail(){
+function embedFail(reason){
+  if(embedState!=="loading")return;
+  announce({type:"load_error",reason:reason==="timeout"?"timeout":"network"});
   clearTimeout(embedTimer);
   if(embedWatch){embedWatch.disconnect();embedWatch=null}
   if(embedScript&&embedScript.parentNode)embedScript.parentNode.removeChild(embedScript);
@@ -107,9 +115,9 @@ function loadEmbed(){
   var w=window;
   if(!embedAsked){embedAsked=true;w.ml=w.ml||function(){(w.ml.q=w.ml.q||[]).push(arguments)};w.ml("account",embed.accountId)}
   embedScript=document.createElement("script");embedScript.src=embed.src;embedScript.async=true;
-  embedScript.onerror=embedFail;
+  var mine=embedScript;embedScript.onerror=function(){if(embedScript===mine)embedFail("network")};
   if(!embedWatch)embedScript.onload=function(){clearTimeout(embedTimer);embedState="ready";embedStatus.textContent=""};
-  embedTimer=setTimeout(function(){if(embedState==="loading")embedFail()},P.timeoutMs||15000);
+  embedTimer=setTimeout(function(){if(embedState==="loading")embedFail("timeout")},P.timeoutMs||15000);
   document.head.appendChild(embedScript);
 }
 
