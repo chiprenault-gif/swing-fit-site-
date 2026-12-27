@@ -3,7 +3,8 @@
    requests this file or analytics-config.js, and nothing is counted, sent or stored.
 
    What it sends (and nothing else): an event name, one campaign label taken from the reviewed allowlist in
-   analytics-config.js (or "untagged" / "unattributed"), the button placement ("hero" / "lower") and, for a form load
+   analytics-config.js (or "untagged" / "unattributed"), how the panel was opened ("hero" / "lower" button, or
+   "direct_link" for the #notify link) and, for a form load
    failure, a broad reason ("timeout" / "network"). No address, URL, query string, referrer, identifier, form value,
    cookie or storage. Requests go without cookies and without a Referer header. Nothing is retried. Browsers that send
    Global Privacy Control or Do Not Track are not counted at all.
@@ -16,7 +17,7 @@ if(!C||typeof C!=="object"||window.SwingFitMeasure||typeof window.fetch!=="funct
 try{var N=navigator;if(N.globalPrivacyControl===true||N.doNotTrack==="1"||N.doNotTrack==="yes"||window.doNotTrack==="1")return}catch(e){return}
 
 var EVENTS={landing_view:1,signup_open:1,signup_open_first:1,signup_load_error:1},
-PLACES={hero:1,lower:1},REASONS={timeout:1,network:1},
+PLACES={hero:1,lower:1,direct_link:1},REASONS={timeout:1,network:1},
 CODE=/^[a-z0-9_]{1,40}$/,COMBO=/^[a-z0-9_]{1,40}\/[a-z0-9_]{1,40}\/[a-z0-9_]{1,40}$/,
 MAX_EVENTS=40,UTM=["utm_source","utm_medium","utm_campaign","utm_content"];
 
@@ -112,8 +113,8 @@ function whenShown(fn){
 whenShown(function(){if(viewed)return;viewed=true;emit("landing_view")});
 
 /* signup.js announces real panel openings and form load failures; it does not wait for this file. */
-document.addEventListener("swingfit:signup",function(e){
-  var d=(e&&e.detail)||{};
+function heard(d){
+  d=d||{};
   if(d.type==="open"){
     var p=Object.prototype.hasOwnProperty.call(PLACES,d.placement)?d.placement:"unknown";
     emit("signup_open",p);
@@ -121,5 +122,10 @@ document.addEventListener("swingfit:signup",function(e){
   }else if(d.type==="load_error"){
     emit("signup_load_error",null,Object.prototype.hasOwnProperty.call(REASONS,d.reason)?d.reason:"other");
   }
-});
+}
+document.addEventListener("swingfit:signup",function(e){heard(e&&e.detail)});
+/* Anything signup.js announced before this file loaded (a #notify link opens the panel straight away), read once. */
+window.SwingFitMeasureReady=true;
+var early=window.SwingFitSignupEarly;window.SwingFitSignupEarly=null;
+if(Array.isArray(early))early.slice(0,10).forEach(heard);
 })();

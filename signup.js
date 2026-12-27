@@ -1,7 +1,12 @@
 /* Swing Fit launch sign-up panel.
    Inert unless signup-config.js sets enabled:true and a valid https endpoint. Nothing is sent, and no provider
    script is loaded, until the visitor presses the button inside the panel. The email address is held only in the
-   form field: it is never written to storage, the address bar, the console or any analytics. */
+   form field: it is never written to storage, the address bar, the console or any analytics.
+
+   Direct link: https://swing-fit.com.au/#notify (with or without campaign tags before the #) opens this same panel once
+   the page is ready. It never submits anything. Closing the panel removes only the #notify from the address bar
+   (no reload, no new history entry); the path and any query parameters are left exactly as they are. If the
+   sign-up is switched off, #notify does nothing and the page shows as normal. */
 (function(){
 "use strict";
 var cfg=window.SWINGFIT_SIGNUP,dlg=document.getElementById("signup");
@@ -23,7 +28,8 @@ TEXT={
   fail:"We couldn\u2019t confirm your request. Please try again.",
   slow:"Too many attempts. Please wait a moment and try again."
 },
-opener=null,busy=false,ctl=null,why="",fails=0,scrollTop0=0,providerLoad=null,backdropDown=false;
+opener=null,busy=false,ctl=null,why="",fails=0,scrollTop0=0,providerLoad=null,backdropDown=false,
+HASH="#notify",byHash=false;
 
 function cleanUrl(a){
   if(typeof a!=="string"||!a)return "";
@@ -53,9 +59,14 @@ function hero(fn){var h=window.SwingFitHero;if(h){try{fn(h)}catch(e){}}}
 /* Tell the optional campaign measurement (analytics.js) what happened: only a real closed-to-open change with the
    button's placement, or a failed form load with a broad reason. A page event only: nothing is sent from here, and
    nothing happens if measurement is off. Errors in a listener cannot affect the sign-up. */
-function announce(d){try{document.dispatchEvent(new CustomEvent("swingfit:signup",{detail:d}))}catch(e){}}
+function announce(d){
+  /* A direct link can open the panel before analytics.js has loaded. Until it is listening, keep at most a few of
+     these page events in memory for it to read once; nothing is stored or sent from here. */
+  try{if(!window.SwingFitMeasureReady){var q=window.SwingFitSignupEarly=window.SwingFitSignupEarly||[];if(q.length<10)q.push(d)}}catch(e){}
+  try{document.dispatchEvent(new CustomEvent("swingfit:signup",{detail:d}))}catch(e){}
+}
 
-function open(from){
+function open(from,placement){
   if(dlg.open)return;
   opener=from||document.activeElement;
   scrollTop0=window.pageYOffset||0;
@@ -68,7 +79,7 @@ function open(from){
   watchViewport();
   var coarse=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
   (coarse||embed?title:email).focus({preventScroll:true});
-  if(dlg.open)announce({type:"open",placement:(from&&from.getAttribute&&from.getAttribute("data-signup-placement"))||""});
+  if(dlg.open)announce({type:"open",placement:placement||(from&&from.getAttribute&&from.getAttribute("data-signup-placement"))||""});
 }
 
 function showForm(){formView.hidden=false;doneView.hidden=true;clearMsg();setBusy(false)}
@@ -196,8 +207,18 @@ dlg.addEventListener("close",function(){
   root.classList.remove("signup-open");root.style.removeProperty("--signup-sb");
   if((window.pageYOffset||0)!==scrollTop0)window.scrollTo(0,scrollTop0);
   hero(function(h){h.release()});
+  /* Direct link: drop only the #notify, so a reload or a copied address does not open the panel again. */
+  byHash=false;
+  if(atNotify()){try{history.replaceState(history.state,"",location.pathname+location.search)}catch(x){}}
   var t=opener;opener=null;
   if(!t||!document.contains(t)||t.offsetParent===null)t=document.querySelector("[data-signup-open]");
   if(t){try{t.focus({preventScroll:true})}catch(x){}}
 });
+
+/* Direct link (#notify): open on arrival once the page is ready, and when the address changes to #notify while the
+   page is open. Leaving #notify with the browser's Back button closes a panel that the link opened. */
+function atNotify(){return String(location.hash||"").toLowerCase()===HASH}
+function fromLink(){if(!atNotify()||dlg.open)return;byHash=true;open(null,"direct_link")}
+window.addEventListener("hashchange",function(){if(atNotify())fromLink();else if(byHash&&dlg.open)dlg.close()});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fromLink);else fromLink();
 })();
